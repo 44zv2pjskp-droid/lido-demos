@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Мобил 1 Центр — Автосервис, Кингисепп</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#18283a;--c2:#33506b;--rose:#a8c8e8;--rose2:#d3e2f3;--gold:#c9a35c;
+  --glass:rgba(255,255,255,.44);--glass-brd:rgba(255,255,255,.65);--ink:#2d1b3d;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,-apple-system,sans-serif;color:var(--ink);overflow-x:hidden;min-height:100vh}
+h1,h2,.serif{font-family:'Playfair Display',Georgia,serif}
+
+.bg{position:fixed;inset:-6%;z-index:-4;
+  background:url('bg.webp') top center/cover no-repeat;}
+.tint{position:fixed;inset:0;z-index:-2;background:linear-gradient(165deg,rgba(168,200,232,0.24),rgba(24,40,58,0.30));}
+html{background:#35506b}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
+
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);
+  border:1px solid var(--glass-brd);border-radius:28px;box-shadow:0 12px 40px rgba(24,40,58,0.16)}
+
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(94%,680px);
+  display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:999px;
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 24px rgba(24,40,58,0.14)}
+.nav .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:var(--c1)}
+.nav .nbtn{background:rgba(24,40,58,0.85);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;
+  padding:9px 18px;border-radius:999px;transition:transform .25s}
+.nav .nbtn:hover{transform:scale(1.05)}
+
+.hero{min-height:96vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 18px 60px}
+.hero-in{width:100%;max-width:640px}
+.hero-card{padding:48px 28px 42px;position:relative;overflow:hidden}
+.hero-card::before{content:"";position:absolute;top:-60%;left:-60%;width:80%;height:220%;transform:rotate(20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sheen 7s infinite}
+@keyframes sheen{0%{left:-60%}45%{left:130%}100%{left:130%}}
+.chip{display:inline-block;background:rgba(168,200,232,0.80);color:var(--c1);font-weight:700;letter-spacing:.5px;
+  padding:8px 18px;border-radius:999px;font-size:12.5px;border:1px solid rgba(255,255,255,.75);margin-bottom:20px;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,11vw,80px);line-height:1.05;margin-bottom:10px;color:var(--c1);letter-spacing:1px;font-weight:700}
+.hero p.sub{font-size:clamp(15px,2.4vw,20px);color:#44586b;margin-bottom:16px}
+.btn{display:inline-block;position:relative;overflow:hidden;padding:16px 34px;border-radius:999px;text-decoration:none;font-weight:800;font-size:16px;
+  transition:transform .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.65);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn-main{background:rgba(168,200,232,0.85);color:var(--c1);box-shadow:0 10px 28px rgba(24,40,58,0.28)}
+.btn-main::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen2 3.4s infinite}
+@keyframes sheen2{0%{left:-80%}55%{left:140%}100%{left:140%}}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:active{transform:scale(.96)}
+
+.wrap{max-width:980px;margin:0 auto;padding:10px 16px 90px}
+.sect{padding:32px 24px;margin-bottom:22px}
+h2{font-size:clamp(23px,4vw,32px);margin-bottom:6px;color:var(--c1);font-weight:600}
+.lead{color:#5f7a94;margin-bottom:22px;font-size:14.5px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.stat{flex:1;min-width:96px;max-width:200px;text-align:center;padding:22px 8px;border-radius:22px;
+  background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);transition:transform .3s}
+.stat:hover{transform:translateY(-4px)}
+.stat .num{font-size:clamp(28px,6vw,44px);font-weight:800;color:var(--c1);font-family:'Playfair Display',serif}
+.stat .lbl{color:#5f7a94;margin-top:4px;font-size:12.5px;font-weight:600}
+
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.svc{padding:20px 14px;border-radius:20px;text-align:center;font-weight:700;font-size:15px;color:var(--c1);
+  background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);transition:transform .3s,background .3s}
+.svc::before{content:"º6";display:block;font-size:20px;margin-bottom:8px;color:var(--gold)}
+.svc:hover{transform:translateY(-6px);background:rgba(168,200,232,0.60)}
+
+.about{line-height:1.75;font-size:15.5px;color:#18283a}
+.about em{color:var(--c1);font-weight:700;font-style:normal}
+
+.contacts{text-align:center}
+.addr{margin:6px 0 4px;font-size:16.5px;font-weight:700;color:var(--c1)}
+.contacts .btn{margin:6px 5px}
+.btn-tel{background:rgba(24,40,58,0.85);color:#fff}
+.btn-wa{background:rgba(37,211,102,.82);color:#fff}
+.btn-vk{background:rgba(74,118,168,.82);color:#fff}
+.btn-tg{background:rgba(34,158,217,.82);color:#fff}
+.btn-map{background:rgba(255,255,255,.6);color:var(--c1);border:1.5px solid var(--c1)}
+footer{text-align:center;padding:22px;color:#fff;font-size:12.5px;text-shadow:0 1px 6px rgba(24,40,58,0.55);padding-bottom:96px}
+
+.cta-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(94%,480px);
+  display:flex;gap:10px;padding:10px;border-radius:999px;
+  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(24,40,58,0.22)}
+.cta-bar a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:13px 0;border-radius:999px;transition:transform .2s}
+.cta-bar a:active{transform:scale(.95)}
+.cta-call{background:rgba(24,40,58,0.88);color:#fff}
+.cta-wa{background:rgba(37,211,102,.85);color:#fff}
+.cta-vk{background:rgba(74,118,168,.85);color:#fff}
+
+@media (max-width:640px){
+  .contacts .btn{display:block;width:94%;margin:9px auto}
+  .hero{min-height:88vh}
+  .nav .brand{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="tint"></div>
+<div class="grain"></div>
+
+<nav class="nav">
+  <span class="brand">Мобил 1 Центр</span>
+  <a class="nbtn" href="https://wa.me/79675210304">Записаться</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="glass hero-card reveal">
+      <div class="chip">Автосервис · Кингисепп</div>
+      <h1>Мобил 1 Центр</h1>
+      <p class="sub">Ваш автомобиль в надёжных руках</p>
+      <a class="btn btn-main" href="https://wa.me/79675210304">Записаться на сервис</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="glass sect reveal">
+    <h2>Нам доверяют</h2><p class="lead">Подтверждённый рейтинг на картах 2ГИС</p>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="4.1">0</div><div class="lbl">рейтинг из 5</div></div>
+      <div class="stat"><div class="num" data-count="44">0</div><div class="lbl">отзывов на картах</div></div>
+    </div>
+  </section>
+
+  <section class="glass sect reveal">
+    <h2>Наши услуги</h2><p class="lead">Работаем с любыми марками</p>
+    <div class="services">
+      <div class="svc">Диагностика</div>
+      <div class="svc">Ремонт</div>
+      <div class="svc">ТО</div>
+      <div class="svc">Шиномонтаж</div>
+      <div class="svc">Мойка</div>
+    </div>
+  </section>
+
+  <section class="glass sect reveal">
+    <h2>О нас</h2><p class="lead">Клиенты доверяют нам свои автомобили</p>
+    <div class="about">«Мобил 1 Центр» — <em>автосервис</em> в городе Кингисепп. Находимся по адресу <em>4-й проезд, 1</em>. Нас оценивают на <em>4.1 из 5</em> по 44 отзывам — данные с карт 2ГИС. Клиенты доверяют нам свои автомобили — приходите, мы рядом.</div>
+  </section>
+
+  <section class="glass sect contacts reveal">
+    <h2>Запишитесь на сервис</h2><p class="lead">Ответим быстро — звоните или пишите</p>
+    <div class="addr">&#128205; 4-й проезд, 1, Кингисепп</div>
+    <div>
+      <a class="btn btn-tel" href="tel:79675210304">&#128222; +7 967 521-03-04</a>
+      <a class="btn btn-tel" href="tel:78137529901">&#128222; +7 813 752-99-01</a>
+      <a class="btn btn-wa" href="https://wa.me/79675210304">WhatsApp</a>
+      <a class="btn btn-vk" href="https://vk.ru/mobiltechnoservice">ВКонтакте</a>
+      <a class="btn btn-map" href="https://2gis.ru/search/%D0%9A%D0%B8%D0%BD%D0%B3%D0%B8%D1%81%D0%B5%D0%BF%D0%BF%2C%204-%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C%201%2C%20%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%201%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80">&#128506; Как добраться</a>
+    </div>
+  </section>
+
+</main>
+
+<div class="cta-bar">
+  <a class="cta-call" href="tel:79675210304">&#128222; Позвонить</a>
+  <a class="cta-wa" href="https://wa.me/79675210304">WhatsApp</a>
+</div>
+
+<footer>Демо-версия сайта · Создано студией веб-разработки · 2026</footer>
+
+<script>
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(n=>{
+      if(n.dataset.done)return; n.dataset.done=1;
+      const t=parseFloat(n.dataset.count), dec=(n.dataset.count.includes('.'))?1:0;
+      let s=null;
+      const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1400,1);
+        n.textContent=(t*p).toFixed(dec).replace('.',',');
+        if(p<1)requestAnimationFrame(step)};
+      requestAnimationFrame(step);
+    });
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
