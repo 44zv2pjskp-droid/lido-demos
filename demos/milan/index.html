@@ -15,53 +15,45 @@ html{scroll-behavior:smooth}
 body{font-family:'Manrope',system-ui,-apple-system,sans-serif;color:var(--ink);overflow-x:hidden;min-height:100vh}
 h1,h2,.serif{font-family:'Playfair Display',Georgia,serif}
 
-/* ФОН: одна цельная вертикальная картинка — пальма сверху, бьюти-полки снизу */
 .bg{position:fixed;inset:-6%;z-index:-4;
   background:url('bg.webp') top center/cover no-repeat;}
-.tint{position:fixed;inset:0;z-index:-2;background:linear-gradient(165deg,rgba(243,213,218,.24),rgba(58,31,77,.30));}
+.tint{position:fixed;inset:0;z-index:-2;background:linear-gradient(165deg,rgba(232,180,188,0.24),rgba(58,31,77,0.30));}
 html{background:#5a3a6e}
-/* зерно плёнки */
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
 
-/* СТЕКЛО */
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);
-  border:1px solid var(--glass-brd);border-radius:28px;box-shadow:0 12px 40px rgba(58,31,77,.16)}
+  border:1px solid var(--glass-brd);border-radius:28px;box-shadow:0 12px 40px rgba(58,31,77,0.16)}
 
-/* ВЕРХНЯЯ ПЛАШКА */
 .nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(94%,680px);
   display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:999px;
   background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
-  border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 24px rgba(58,31,77,.14)}
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 24px rgba(58,31,77,0.14)}
 .nav .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:var(--c1)}
-.nav .nbtn{background:rgba(58,31,77,.85);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;
+.nav .nbtn{background:rgba(58,31,77,0.85);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;
   padding:9px 18px;border-radius:999px;transition:transform .25s}
 .nav .nbtn:hover{transform:scale(1.05)}
 
-/* HERO */
 .hero{min-height:96vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 18px 60px}
 .hero-in{width:100%;max-width:640px}
 .hero-card{padding:48px 28px 42px;position:relative;overflow:hidden}
 .hero-card::before{content:"";position:absolute;top:-60%;left:-60%;width:80%;height:220%;transform:rotate(20deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sheen 7s infinite}
 @keyframes sheen{0%{left:-60%}45%{left:130%}100%{left:130%}}
-.chip{display:inline-block;background:rgba(232,180,188,.8);color:var(--c1);font-weight:700;letter-spacing:.5px;
+.chip{display:inline-block;background:rgba(232,180,188,0.80);color:var(--c1);font-weight:700;letter-spacing:.5px;
   padding:8px 18px;border-radius:999px;font-size:12.5px;border:1px solid rgba(255,255,255,.75);margin-bottom:20px;text-transform:uppercase}
-.hero h1{font-size:clamp(46px,12vw,84px);line-height:1.02;margin-bottom:10px;color:var(--c1);letter-spacing:1px;font-weight:700}
+.hero h1{font-size:clamp(42px,11vw,80px);line-height:1.05;margin-bottom:10px;color:var(--c1);letter-spacing:1px;font-weight:700}
 .hero p.sub{font-size:clamp(15px,2.4vw,20px);color:#5c4470;margin-bottom:16px}
-.hours{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--c1);margin-bottom:26px}
-.hours::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.25)}
 .btn{display:inline-block;position:relative;overflow:hidden;padding:16px 34px;border-radius:999px;text-decoration:none;font-weight:800;font-size:16px;
   transition:transform .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.65);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.btn-main{background:rgba(232,180,188,.85);color:var(--c1);box-shadow:0 10px 28px rgba(58,31,77,.28)}
+.btn-main{background:rgba(232,180,188,0.85);color:var(--c1);box-shadow:0 10px 28px rgba(58,31,77,0.28)}
 .btn-main::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;transform:skewX(-20deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen2 3.4s infinite}
 @keyframes sheen2{0%{left:-80%}55%{left:140%}100%{left:140%}}
 .btn:hover{transform:translateY(-3px) scale(1.03)}
 .btn:active{transform:scale(.96)}
 
-/* СЕКЦИИ */
 .wrap{max-width:980px;margin:0 auto;padding:10px 16px 90px}
 .sect{padding:32px 24px;margin-bottom:22px}
 h2{font-size:clamp(23px,4vw,32px);margin-bottom:6px;color:var(--c1);font-weight:600}
@@ -69,7 +61,6 @@ h2{font-size:clamp(23px,4vw,32px);margin-bottom:6px;color:var(--c1);font-weight:
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
-/* ЦИФРЫ */
 .stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .stat{flex:1;min-width:96px;max-width:200px;text-align:center;padding:22px 8px;border-radius:22px;
   background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);transition:transform .3s}
@@ -77,89 +68,88 @@ h2{font-size:clamp(23px,4vw,32px);margin-bottom:6px;color:var(--c1);font-weight:
 .stat .num{font-size:clamp(28px,6vw,44px);font-weight:800;color:var(--c1);font-family:'Playfair Display',serif}
 .stat .lbl{color:#7a5f8a;margin-top:4px;font-size:12.5px;font-weight:600}
 
-/* УСЛУГИ */
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .svc{padding:20px 14px;border-radius:20px;text-align:center;font-weight:700;font-size:15px;color:var(--c1);
   background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);transition:transform .3s,background .3s}
 .svc::before{content:"✦";display:block;font-size:20px;margin-bottom:8px;color:var(--gold)}
-.svc:hover{transform:translateY(-6px);background:rgba(232,180,188,.6)}
+.svc:hover{transform:translateY(-6px);background:rgba(232,180,188,0.60)}
 
-/* ТЕГИ */
-.tags{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.tag2{background:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.7);color:var(--c1);
-  padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;transition:all .25s}
-.tag2:hover{background:var(--rose2);transform:scale(1.07)}
-
-/* ОТЗЫВЫ */
-.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.review{padding:22px;border-radius:22px;background:rgba(255,255,255,.44);border:1px solid rgba(255,255,255,.65);transition:transform .3s}
-.review:hover{transform:translateY(-5px)}
-.review .who{font-weight:800;color:var(--c1);font-size:15px}
-.review .when{font-size:12px;color:#8d76a0;margin:2px 0 8px}
-.review .stars{color:var(--gold);letter-spacing:3px;margin-bottom:8px;font-size:14px}
-.review .txt{font-size:14.5px;line-height:1.65;color:#3d2a4e}
-.review .conf{display:inline-block;margin-top:10px;font-size:11.5px;color:#1e7e34;font-weight:800}
-
-/* О НАС */
-.about{line-height:1.75;font-size:15.5px;color:#3d2a4e}
+.about{line-height:1.75;font-size:15.5px;color:#3a1f4d}
 .about em{color:var(--c1);font-weight:700;font-style:normal}
 
-/* КОНТАКТЫ */
 .contacts{text-align:center}
 .addr{margin:6px 0 4px;font-size:16.5px;font-weight:700;color:var(--c1)}
-.hours2{color:#7a5f8a;margin-bottom:20px;font-size:14px;font-weight:600}
 .contacts .btn{margin:6px 5px}
-.btn-tel{background:rgba(58,31,77,.85);color:#fff}
+.btn-tel{background:rgba(58,31,77,0.85);color:#fff}
 .btn-wa{background:rgba(37,211,102,.82);color:#fff}
 .btn-vk{background:rgba(74,118,168,.82);color:#fff}
 .btn-tg{background:rgba(34,158,217,.82);color:#fff}
 .btn-map{background:rgba(255,255,255,.6);color:var(--c1);border:1.5px solid var(--c1)}
-footer{text-align:center;padding:22px;color:#fff;font-size:12.5px;text-shadow:0 1px 6px rgba(58,31,77,.55);padding-bottom:96px}
+footer{text-align:center;padding:22px;color:#fff;font-size:12.5px;text-shadow:0 1px 6px rgba(58,31,77,0.55);padding-bottom:96px}
 
-/* ПЛАВАЮЩАЯ CTA-ПАНЕЛЬ (моб.) */
 .cta-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(94%,480px);
   display:flex;gap:10px;padding:10px;border-radius:999px;
   background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
-  border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(58,31,77,.22)}
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(58,31,77,0.22)}
 .cta-bar a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:13px 0;border-radius:999px;transition:transform .2s}
 .cta-bar a:active{transform:scale(.95)}
-.cta-call{background:rgba(58,31,77,.88);color:#fff}
+.cta-call{background:rgba(58,31,77,0.88);color:#fff}
 .cta-wa{background:rgba(37,211,102,.85);color:#fff}
+.cta-vk{background:rgba(74,118,168,.85);color:#fff}
 
 @media (max-width:640px){
   .contacts .btn{display:block;width:94%;margin:9px auto}
   .hero{min-height:88vh}
   .nav .brand{font-size:17px}
 }
+
+.hours{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--c1);margin-bottom:22px}
+.hours::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.25)}
+.tags{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.tag2{background:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.7);color:var(--c1);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;transition:transform .25s,background .25s}
+.tag2:hover{background:var(--rose2);transform:scale(1.04)}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.review{padding:22px;border-radius:22px;background:rgba(255,255,255,.44);border:1px solid rgba(255,255,255,.65);transition:transform .3s}
+.review:hover{transform:translateY(-5px)}
+.review .who{font-weight:800;color:var(--c1);font-size:15px;overflow-wrap:anywhere}
+.review .when{font-size:12px;color:var(--c1);opacity:.72;margin:2px 0 8px}
+.review .stars{color:var(--gold);letter-spacing:3px;margin-bottom:8px;font-size:14px}
+.review .txt{font-size:14.5px;line-height:1.65;color:var(--c1);overflow-wrap:anywhere}
+.review .conf{display:inline-block;margin-top:10px;font-size:11.5px;color:#1e7e34;font-weight:800}
+.hours2{color:var(--c1);opacity:.78;margin-bottom:20px;font-size:14px;font-weight:600;line-height:1.6}
+.facts{display:grid;gap:12px;text-align:left}
+.fact{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);color:var(--c1);line-height:1.55;font-size:14.5px;overflow-wrap:anywhere}
+.fact strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:4px}
+.source-link{margin-top:20px}
+.nav .nbtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+a:focus-visible{outline:3px solid var(--c1);outline-offset:4px}
+@media (max-width:640px){.reviews{grid-template-columns:1fr}.review{padding:18px}.facts{gap:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero-card::before,.btn-main::after{animation:none}.btn,.svc,.stat,.review,.tag2{transition:none}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <div class="bg" id="bg"></div>
 <div class="tint"></div>
 <div class="grain"></div>
-
-<nav class="nav">
+<nav class="nav" aria-label="Основная навигация">
   <span class="brand">Милан</span>
   <a class="nbtn" href="https://wa.me/79006209249">Записаться</a>
 </nav>
-
 <header class="hero">
   <div class="hero-in">
     <div class="glass hero-card reveal">
       <div class="chip">Студия маникюра и педикюра · Кингисепп</div>
       <h1>Милан</h1>
       <p class="sub">Красота начинается здесь</p>
-      <div class="hours">Открыто · ежедневно 09:00–21:00</div>
-      <br>
+      <div class="hours">Открытие в 09:00 · по данным 2ГИС</div><br>
       <a class="btn btn-main" href="https://wa.me/79006209249">Записаться онлайн</a>
     </div>
   </div>
 </header>
-
 <main class="wrap">
-
   <section class="glass sect reveal">
-    <h2>Нам доверяют</h2><p class="lead">Подтверждённый рейтинг на 2ГИС</p>
+    <h2>Нам доверяют</h2><p class="lead">Рейтинг и отзывы на 2ГИС</p>
     <div class="stats">
       <div class="stat"><div class="num" data-count="4.9">0</div><div class="lbl">рейтинг из 5</div></div>
       <div class="stat"><div class="num" data-count="93">0</div><div class="lbl">оценки клиентов</div></div>
@@ -168,7 +158,7 @@ footer{text-align:center;padding:22px;color:#fff;font-size:12.5px;text-shadow:0 
   </section>
 
   <section class="glass sect reveal">
-    <h2>Наши услуги</h2><p class="lead">Маникюр и педикюр — наш профиль</p>
+    <h2>Наши услуги</h2><p class="lead">Красота и уход — профиль студии</p>
     <div class="services">
       <div class="svc">Маникюр</div>
       <div class="svc">Педикюр</div>
@@ -177,74 +167,64 @@ footer{text-align:center;padding:22px;color:#fff;font-size:12.5px;text-shadow:0 
       <div class="svc">Дизайн ногтей</div>
     </div>
   </section>
-
   <section class="glass sect reveal">
-    <h2>Люди говорят</h2><p class="lead">Сводка по 84 отзывам на 2ГИС</p>
+    <h2>Люди говорят</h2><p class="lead">Темы, которые встречаются в реальных отзывах на 2ГИС</p>
     <div class="tags">
-      <span class="tag2">Качественный маникюр</span>
-      <span class="tag2">Уютная студия</span>
+      <span class="tag2">Качественная работа</span>
       <span class="tag2">Вежливый персонал</span>
-      <span class="tag2">Приятная атмосфера</span>
-      <span class="tag2">Чисто и уютно</span>
-      <span class="tag2">Быстро и качественно</span>
-      <span class="tag2">Вкусный кофе</span>
-      <span class="tag2">Аккуратно и красиво</span>
+      <span class="tag2">Уютная атмосфера</span>
+      <span class="tag2">Чисто и аккуратно</span>
+      <span class="tag2">Хороший кофе</span>
     </div>
   </section>
 
   <section class="glass sect reveal">
-    <h2>Отзывы клиентов</h2><p class="lead">Реальные отзывы с карточки 2ГИС</p>
+    <h2>Отзывы клиентов</h2><p class="lead">Фрагменты реальных отзывов с карточки 2ГИС</p>
     <div class="reviews">
-      <div class="review">
+      <article class="review">
         <div class="who">Анастасия Дороненко</div>
         <div class="when">14 ноября 2026</div>
-        <div class="stars">★★★★★</div>
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
         <div class="txt">«Обращаюсь не первый раз. Отличное качество. Обилие цветовой палитры»</div>
-        <div class="conf">✓ Отзыв подтверждён</div>
-      </div>
-      <div class="review">
+      </article>
+      <article class="review">
         <div class="who">Владислава Васильева</div>
         <div class="when">4 сентября 2026</div>
-        <div class="stars">★★★★★</div>
-        <div class="txt">«В студии очень уютно! Маникюр сделали за 1 час, качественно. Продержался месяц без проблем. Мастер выполнила работу на отлично»</div>
-      </div>
-      <div class="review">
-        <div class="who">Татьяна Малявская</div>
-        <div class="when">20 июня 2026</div>
-        <div class="stars">★★★★★</div>
-        <div class="txt">«Мастер Виктория ответственная, знает своё дело. Все приветливые, отзывчивые, добросовестные. Хочется вновь прийти в эту студию»</div>
-        <div class="conf">✓ Отзыв подтверждён</div>
-      </div>
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <div class="txt">«В Студии очень уютно! Маникюр сделали за 1 час, качественно. Продержался месяц без проблем. Мастер выполнила работу на отлично :) всё нравится»</div>
+      </article>
+      <article class="review">
+        <div class="who">Оксана</div>
+        <div class="when">3 сентября 2026</div>
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <div class="txt">«Огромная благодарность Алисе Кальницкой за отличный маникюр, администратору Татьяне за вкусный кофе. Девочки, спасибо вам за тёплый прием и качество оказанных услуг. К вам очень приятно приходить. Салону процветания и побольше посетителей. ❤️ Спасибо!»</div>
+      </article>
     </div>
+    <div class="source-link"><a class="btn btn-map" href="https://2gis.ru/kingisepp/firm/70000001066638024" target="_blank" rel="noopener noreferrer">Читать все отзывы на 2ГИС</a></div>
   </section>
 
   <section class="glass sect reveal">
-    <h2>О студии</h2><p class="lead">Почему к нам возвращаются</p>
-    <div class="about">«Милан» — <em>студия маникюра и педикюра</em> в центре Кингисеппа. Клиенты отмечают чистоту, стильный интерьер и работу мастеров: маникюр держится <em>до месяца</em>, а атмосфера располагает вернуться снова. Работаем ежедневно с 09:00 до 21:00 — удобно записаться после работы.</div>
+    <h2>О студии</h2><p class="lead">Контакты и сведения из карточки 2ГИС</p>
+    <div class="about">«Милан» — <em>студия маникюра и педикюра</em> в городе Кингисепп. Адрес: <em>Улица Воровского, 17а 2 этаж, Кингисепп</em>. Рейтинг на 2ГИС — <em>4.9 из 5</em> на основании 93 оценок. В отзывах посетители отмечают: <em>качественная работа, вежливый персонал, уютная атмосфера, чисто и аккуратно, хороший кофе</em>. Здесь собраны контакты, адрес и прямая ссылка на карту, чтобы быстро выбрать удобный способ связи.</div>
   </section>
-
   <section class="glass sect contacts reveal">
-    <h2>Запишитесь сейчас</h2><p class="lead">Ответим быстро — в WhatsApp, Telegram или по телефону</p>
-    <div class="addr">📍 Улица Воровского, 17а, 2 этаж, Кингисепп</div>
-    <div class="hours2">🕘 Ежедневно с 09:00 до 21:00</div>
+    <h2>Запишитесь сейчас</h2><p class="lead">Выберите удобный способ связи</p>
+    <div class="addr">&#128205; Улица Воровского, 17а 2 этаж, Кингисепп</div>
+    <div class="hours2">Открытие по карточке 2ГИС: 09:00 · актуальный режим уточняйте перед визитом</div>
     <div>
-      <a class="btn btn-tel" href="tel:+79006209249">📞 +7 900 620-92-49</a>
-      <a class="btn btn-wa" href="https://wa.me/79006209249">WhatsApp</a>
-      <a class="btn btn-vk" href="https://vk.ru/beautymilan">ВКонтакте</a>
-      <a class="btn btn-tg" href="https://t.me/+79006209249">Telegram</a>
-      <a class="btn btn-map" href="https://2gis.ru/kingisepp/firm/70000001066638024">🗺 Как добраться</a>
+      <a class="btn btn-tel" href="tel:79006209249">&#128222; +7 900 620-92-49</a>
+      <a class="btn btn-wa" href="https://wa.me/79006209249" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="btn btn-vk" href="https://vk.ru/beautymilan" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+      <a class="btn btn-tg" href="https://t.me/+79006209249" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a class="btn btn-map" href="https://2gis.ru/kingisepp/firm/70000001066638024" target="_blank" rel="noopener noreferrer">&#128506; Как добраться</a>
     </div>
   </section>
-
 </main>
-
-<div class="cta-bar">
-  <a class="cta-call" href="tel:+79006209249">📞 Позвонить</a>
-  <a class="cta-wa" href="https://wa.me/79006209249">WhatsApp</a>
+<div class="cta-bar" aria-label="Быстрая связь">
+  <a class="cta-call" href="tel:79006209249">&#128222; Позвонить</a>
+  <a class="cta-wa" href="https://wa.me/79006209249" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 </div>
-
-<footer>Демо-версия сайта · Создано студией веб-разработки · 2026</footer>
-
+<footer>Демо-версия сайта · Данные организации и отзывы: 2ГИС · 2026</footer>
 <script>
 const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
@@ -252,9 +232,10 @@ const io=new IntersectionObserver(entries=>{
     e.target.classList.add('in');
     e.target.querySelectorAll('[data-count]').forEach(n=>{
       if(n.dataset.done)return; n.dataset.done=1;
-      const t=parseFloat(n.dataset.count), dec=(n.dataset.count.includes('.'))?1:0;
+      const t=parseFloat(n.dataset.count),dec=n.dataset.count.includes('.')?1:0;
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){n.textContent=t.toFixed(dec).replace('.',',');return}
       let s=null;
-      const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1400,1);
+      const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/900,1);
         n.textContent=(t*p).toFixed(dec).replace('.',',');
         if(p<1)requestAnimationFrame(step)};
       requestAnimationFrame(step);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Хостел — Хостел, Кингисепп</title>
+<title>Хостел — Хостелы, Кингисепп</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@ h2{font-size:clamp(23px,4vw,32px);margin-bottom:6px;color:var(--c1);font-weight:
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .svc{padding:20px 14px;border-radius:20px;text-align:center;font-weight:700;font-size:15px;color:var(--c1);
   background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);transition:transform .3s,background .3s}
-.svc::before{content:"º6";display:block;font-size:20px;margin-bottom:8px;color:var(--gold)}
+.svc::before{content:"✦";display:block;font-size:20px;margin-bottom:8px;color:var(--gold)}
 .svc:hover{transform:translateY(-6px);background:rgba(191,224,168,0.60)}
 
 .about{line-height:1.75;font-size:15.5px;color:#243a20}
@@ -102,35 +102,58 @@ footer{text-align:center;padding:22px;color:#fff;font-size:12.5px;text-shadow:0 
   .hero{min-height:88vh}
   .nav .brand{font-size:17px}
 }
+
+.hours{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--c1);margin-bottom:22px}
+.hours::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.25)}
+.tags{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.tag2{background:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.7);color:var(--c1);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;transition:transform .25s,background .25s}
+.tag2:hover{background:var(--rose2);transform:scale(1.04)}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.review{padding:22px;border-radius:22px;background:rgba(255,255,255,.44);border:1px solid rgba(255,255,255,.65);transition:transform .3s}
+.review:hover{transform:translateY(-5px)}
+.review .who{font-weight:800;color:var(--c1);font-size:15px;overflow-wrap:anywhere}
+.review .when{font-size:12px;color:var(--c1);opacity:.72;margin:2px 0 8px}
+.review .stars{color:var(--gold);letter-spacing:3px;margin-bottom:8px;font-size:14px}
+.review .txt{font-size:14.5px;line-height:1.65;color:var(--c1);overflow-wrap:anywhere}
+.review .conf{display:inline-block;margin-top:10px;font-size:11.5px;color:#1e7e34;font-weight:800}
+.hours2{color:var(--c1);opacity:.78;margin-bottom:20px;font-size:14px;font-weight:600;line-height:1.6}
+.facts{display:grid;gap:12px;text-align:left}
+.fact{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);color:var(--c1);line-height:1.55;font-size:14.5px;overflow-wrap:anywhere}
+.fact strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:4px}
+.source-link{margin-top:20px}
+.nav .nbtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+a:focus-visible{outline:3px solid var(--c1);outline-offset:4px}
+@media (max-width:640px){.reviews{grid-template-columns:1fr}.review{padding:18px}.facts{gap:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero-card::before,.btn-main::after{animation:none}.btn,.svc,.stat,.review,.tag2{transition:none}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <div class="bg" id="bg"></div>
 <div class="tint"></div>
 <div class="grain"></div>
-
-<nav class="nav">
+<nav class="nav" aria-label="Основная навигация">
   <span class="brand">Хостел</span>
   <a class="nbtn" href="tel:79216336122">Бронь</a>
 </nav>
-
 <header class="hero">
   <div class="hero-in">
     <div class="glass hero-card reveal">
-      <div class="chip">Хостел · Кингисепп</div>
+      <div class="chip">Хостелы · Кингисепп</div>
       <h1>Хостел</h1>
       <p class="sub">Недорого и уютно</p>
+      
       <a class="btn btn-main" href="tel:79216336122">Забронировать место</a>
     </div>
   </div>
 </header>
-
 <main class="wrap">
   <section class="glass sect reveal">
-    <h2>Нам доверяют</h2><p class="lead">Подтверждённый рейтинг на картах 2ГИС</p>
+    <h2>Нам доверяют</h2><p class="lead">Рейтинг и отзывы на 2ГИС</p>
     <div class="stats">
-      <div class="stat"><div class="num" data-count="3.6">0</div><div class="lbl">рейтинг из 5</div></div>
-      <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">отзывов на картах</div></div>
+      <div class="stat"><div class="num" data-count="1">0</div><div class="lbl">рейтинг из 5</div></div>
+      <div class="stat"><div class="num" data-count="1">0</div><div class="lbl">оценка клиентов</div></div>
+      <div class="stat"><div class="num" data-count="1">0</div><div class="lbl">отзыв на картах</div></div>
     </div>
   </section>
 
@@ -144,30 +167,39 @@ footer{text-align:center;padding:22px;color:#fff;font-size:12.5px;text-shadow:0 
       <div class="svc">Круглосуточно</div>
     </div>
   </section>
-
   <section class="glass sect reveal">
-    <h2>О нас</h2><p class="lead">Гости выбирают нас за цену и уют</p>
-    <div class="about">«Хостел» — <em>хостел</em> в городе Кингисепп. Находимся по адресу <em>Проспект Карла Маркса, 48а 3-4 этаж, Кингисепп</em>. Нас оценивают на <em>3.6 из 5</em> по 4 отзывам — данные с карт 2ГИС. Гости выбирают нас за цену и уют — приходите, мы рядом.</div>
-  </section>
-
-  <section class="glass sect contacts reveal">
-    <h2>Забронируйте место</h2><p class="lead">Ответим быстро — звоните или пишите</p>
-    <div class="addr">&#128205; Проспект Карла Маркса, 48а 3-4 этаж, Кингисепп, Кингисепп</div>
-    <div>
-      <a class="btn btn-tel" href="tel:79216336122">&#128222; +7 921 633-61-22</a>
-      <a class="btn btn-tel" href="tel:79045100244">&#128222; +7 904 510-02-44</a>
-      <a class="btn btn-map" href="https://2gis.ru/search/%D0%9A%D0%B8%D0%BD%D0%B3%D0%B8%D1%81%D0%B5%D0%BF%D0%BF%2C%20%D0%9F%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9A%D0%B0%D1%80%D0%BB%D0%B0%20%D0%9C%D0%B0%D1%80%D0%BA%D1%81%D0%B0%2C%2048%D0%B0%203-4%20%D1%8D%D1%82%D0%B0%D0%B6%2C%20%D0%9A%D0%B8%D0%BD%D0%B3%D0%B8%D1%81%D0%B5%D0%BF%D0%BF%2C%20%D0%A5%D0%BE%D1%81%D1%82%D0%B5%D0%BB">&#128506; Как добраться</a>
+    <h2>Полезно знать</h2><p class="lead">Подтверждённые сведения без выдуманных отзывов</p>
+    <div class="facts">
+      <div class="fact"><strong>Профиль</strong>Хостелы</div>
+      <div class="fact"><strong>Адрес</strong>Проспект Карла Маркса, 48а 3-4 этаж, Кингисепп</div>
     </div>
   </section>
 
-</main>
+  <section class="glass sect reveal">
+    <h2>Отзывы и актуальные сведения</h2><p class="lead">Проверяйте оценки и комментарии в первоисточнике</p>
+    <div class="about">На этой странице нет выдуманных отзывов. Актуальные оценки, комментарии посетителей и сведения об организации доступны в её официальной карточке на 2ГИС.</div>
+    <div class="source-link"><a class="btn btn-map" href="https://2gis.ru/kingisepp/firm/70000001104199819" target="_blank" rel="noopener noreferrer">Открыть карточку на 2ГИС</a></div>
+  </section>
 
-<div class="cta-bar">
+  <section class="glass sect reveal">
+    <h2>О нас</h2><p class="lead">Контакты и сведения из карточки 2ГИС</p>
+    <div class="about">«Хостел» — <em>хостелы</em> в городе Кингисепп. Адрес: <em>Проспект Карла Маркса, 48а 3-4 этаж, Кингисепп</em>. Рейтинг на 2ГИС — <em>1 из 5</em> на основании 1 оценки. Оценки и тексты комментариев можно прочитать в карточке организации на 2ГИС. Здесь собраны контакты, адрес и прямая ссылка на карту, чтобы быстро выбрать удобный способ связи.</div>
+  </section>
+  <section class="glass sect contacts reveal">
+    <h2>Забронируйте место</h2><p class="lead">Выберите удобный способ связи</p>
+    <div class="addr">&#128205; Проспект Карла Маркса, 48а 3-4 этаж, Кингисепп</div>
+    <div class="hours2">Актуальный режим работы уточняйте в карточке 2ГИС</div>
+    <div>
+      <a class="btn btn-tel" href="tel:79216336122">&#128222; +7 921 633-61-22</a>
+      <a class="btn btn-tel" href="tel:79045100244">&#128222; +7 904 510-02-44</a>
+      <a class="btn btn-map" href="https://2gis.ru/kingisepp/firm/70000001104199819" target="_blank" rel="noopener noreferrer">&#128506; Как добраться</a>
+    </div>
+  </section>
+</main>
+<div class="cta-bar" aria-label="Быстрая связь">
   <a class="cta-call" href="tel:79216336122">&#128222; Позвонить</a>
 </div>
-
-<footer>Демо-версия сайта · Создано студией веб-разработки · 2026</footer>
-
+<footer>Демо-версия сайта · Данные организации и отзывы: 2ГИС · 2026</footer>
 <script>
 const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
@@ -175,9 +207,10 @@ const io=new IntersectionObserver(entries=>{
     e.target.classList.add('in');
     e.target.querySelectorAll('[data-count]').forEach(n=>{
       if(n.dataset.done)return; n.dataset.done=1;
-      const t=parseFloat(n.dataset.count), dec=(n.dataset.count.includes('.'))?1:0;
+      const t=parseFloat(n.dataset.count),dec=n.dataset.count.includes('.')?1:0;
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){n.textContent=t.toFixed(dec).replace('.',',');return}
       let s=null;
-      const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1400,1);
+      const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/900,1);
         n.textContent=(t*p).toFixed(dec).replace('.',',');
         if(p<1)requestAnimationFrame(step)};
       requestAnimationFrame(step);
